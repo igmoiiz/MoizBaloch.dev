@@ -3,7 +3,7 @@
 import { useState, useEffect } from "react"
 import { motion } from "framer-motion"
 import { Menu, X } from "lucide-react"
-import { Button } from "@/components/ui/button"
+import ResumeDownload from "@/components/resume-download"
 import { smoothScrollTo } from "@/lib/smooth-scroll"
 
 const NAV_ITEMS = [
@@ -26,15 +26,6 @@ export default function Navbar() {
     window.addEventListener("scroll", handleScroll, { passive: true })
     return () => window.removeEventListener("scroll", handleScroll)
   }, [])
-
-  const handleResumeDownload = () => {
-    const link = document.createElement("a")
-    link.href = "/resume.pdf"
-    link.download = "Moiz_Baloch_Resume.pdf"
-    document.body.appendChild(link)
-    link.click()
-    document.body.removeChild(link)
-  }
 
   const go = (id: string) => {
     smoothScrollTo(id)
@@ -75,12 +66,7 @@ export default function Navbar() {
         </div>
 
         <div className="flex items-center gap-3">
-          <Button
-            onClick={handleResumeDownload}
-            className="hidden border border-champagne/40 bg-transparent px-4 py-1.5 font-mono text-[13px] text-champagne hover:bg-champagne hover:text-black md:inline-flex"
-          >
-            Resume
-          </Button>
+          <ResumeDownload variant="nav" />
 
           <button
             className="flex h-10 w-10 items-center justify-center rounded-md border border-white/[0.1] text-muted-foreground transition-colors hover:text-champagne lg:hidden"
@@ -110,12 +96,7 @@ export default function Navbar() {
                 {item.name}
               </button>
             ))}
-            <button
-              onClick={handleResumeDownload}
-              className="mt-2 block w-full rounded-md border border-champagne/40 px-3 py-2.5 text-left font-mono text-sm text-champagne transition-colors hover:bg-champagne hover:text-black"
-            >
-              Download Resume
-            </button>
+            <ResumeDownload variant="nav" />
           </div>
         </motion.div>
       )}

@@ -3,8 +3,9 @@
 import { useEffect, useState } from "react"
 import dynamic from "next/dynamic"
 import { AnimatePresence, motion } from "framer-motion"
-import { ArrowDown, FileText, Github, Linkedin, Mail } from "lucide-react"
+import { ArrowDown, Github, Linkedin, Mail } from "lucide-react"
 import { Button } from "@/components/ui/button"
+import ResumeDownload from "@/components/resume-download"
 import TerminalCard from "@/components/terminal-card"
 import { smoothScrollTo } from "@/lib/smooth-scroll"
 
@@ -48,15 +49,6 @@ function TypedLine() {
 }
 
 export default function Hero() {
-  const handleResumeDownload = () => {
-    const link = document.createElement("a")
-    link.href = "/resume.pdf"
-    link.download = "Moiz_Baloch_Resume.pdf"
-    document.body.appendChild(link)
-    link.click()
-    document.body.removeChild(link)
-  }
-
   return (
     <div className="relative flex min-h-screen items-center overflow-hidden">
       <Hero3D />
@@ -115,12 +107,7 @@ export default function Hero() {
               transition={{ duration: 0.7, delay: 0.4 }}
               className="mt-10 flex flex-wrap gap-3"
             >
-              <Button
-                onClick={handleResumeDownload}
-                className="bg-champagne text-black hover:bg-champagne-bright"
-              >
-                <FileText className="mr-2 h-4 w-4" /> Download Resume
-              </Button>
+              <ResumeDownload variant="hero" />
               <Button
                 variant="outline"
                 onClick={() => window.open("https://github.com/igmoiiz", "_blank")}

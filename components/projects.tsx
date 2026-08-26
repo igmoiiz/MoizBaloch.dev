@@ -15,6 +15,16 @@ interface Project {
 
 const PROJECTS: Project[] = [
   {
+    slug: "clinical-digital-twin",
+    title: "Clinical Digital Twin",
+    description:
+      "AI-powered personalized patient simulator trained on 534k+ MIMIC-IV hospital admissions. Five calibrated risk models predict mortality, readmission, ICU admission, length of stay, and clinical deterioration from the first 24 hours, with a grounded RAG assistant that refuses rather than fabricates.",
+    year: "2024/26",
+    status: "Completed",
+    tech: ["LightGBM", "XGBoost", "FastAPI", "React", "SHAP", "RAG"],
+    repo: "https://github.com/igmoiiz/Clinical-Digital-Twin",
+  },
+  {
     slug: "vision-guard",
     title: "VisionGuard",
     description:
