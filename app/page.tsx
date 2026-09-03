@@ -67,7 +67,7 @@ export default function Home() {
       <footer className="border-t border-white/[0.06] bg-[#060606]">
         <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-4 px-6 py-10 font-mono text-xs text-muted-foreground md:flex-row md:px-10 lg:px-16">
           <span>
-            © 2026 Moiz Baloch. All rights reserved.
+            © 2026 Abdul Moaiz. All rights reserved.
           </span>
           <span>
             built with Next.js · Three.js · framer-motion

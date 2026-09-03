@@ -1,9 +1,9 @@
 All Rights Reserved
 
-Copyright (c) 2026 Abdul Moiz Baloch
+Copyright (c) 2026 Abdul Moaiz
 
 This repository, including its design, code, copy, content, and assets, is the
-exclusive property of Abdul Moiz Baloch. All rights not expressly granted
+exclusive property of Abdul Moaiz. All rights not expressly granted
 below are reserved.
 
 No permission is granted to copy, reproduce, modify, merge, publish,

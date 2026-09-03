@@ -10,25 +10,11 @@ interface RoadmapItem {
 
 const ITEMS: RoadmapItem[] = [
   {
-    title: "AtlasLLM",
-    description:
-      "A dense transformer LLM built from scratch in PyTorch, focused on understanding and implementing transformer internals rather than only fine tuning an existing model.",
-    status: "Planned",
-    note: "priority build",
-  },
-  {
     title: "AtlasMoE",
     description:
       "The successor to AtlasLLM: a Mixture of Experts LLM built from scratch, exploring sparse routing, distributed concepts, and efficient optimization.",
     status: "Planned",
     note: "after atlasllm",
-  },
-  {
-    title: "F.R.I.D.A.Y",
-    description:
-      "The next generation voice assistant evolving from J.A.R.V.I.S, with deeper tool use, richer memory, and fully local first operation.",
-    status: "In Progress",
-    note: "successor to jarvis",
   },
   {
     title: "NeuroScope",

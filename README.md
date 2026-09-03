@@ -1,10 +1,10 @@
-# Moiz Baloch
+# Abdul Moaiz
 
 A single page, quietly considered. The portfolio of an AI/ML engineer, rendered in near black and champagne, where light does the talking and every detail is deliberate.
 
 ## About
 
-A modern, minimal, dark-themed portfolio for **Moiz Baloch**, an **AI/ML Engineer** and Computer Science undergraduate building machine learning, deep learning, and LLM systems from experimentation to deployment.
+A modern, minimal, dark-themed portfolio for **Abdul Moaiz**, an **AI/ML Engineer** and Computer Science undergraduate building machine learning, deep learning, and LLM systems from experimentation to deployment.
 
 ## Stack
 
@@ -59,4 +59,4 @@ info/           Portfolio context and resumes (gitignored)
 
 All rights reserved. See [LICENSE.txt](LICENSE.txt).
 
-© 2026 Moiz Baloch. All rights reserved.
+© 2026 Abdul Moaiz. All rights reserved.

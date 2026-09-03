@@ -48,7 +48,7 @@ export default function Navbar() {
           data-cursor
         >
           <span className="font-serif text-xl tracking-tight">
-            Moiz<span className="text-champagne">.</span>
+            Moaiz<span className="text-champagne">.</span>
           </span>
         </button>
 

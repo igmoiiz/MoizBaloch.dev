@@ -31,7 +31,7 @@ export default function ResumeDownload({ variant = "nav" }: ResumeDownloadProps)
   const download = (file: string, label: string) => {
     const link = document.createElement("a")
     link.href = file
-    link.download = `Moiz_Baloch_${label.replace(/\s+/g, "_")}.pdf`
+    link.download = `Abdul_Moaiz_${label.replace(/\s+/g, "_")}.pdf`
     document.body.appendChild(link)
     link.click()
     document.body.removeChild(link)

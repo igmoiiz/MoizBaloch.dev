@@ -75,6 +75,26 @@ const PROJECTS: Project[] = [
     repo: "https://github.com/igmoiiz/VisionForge",
   },
   {
+    slug: "atlasllm",
+    title: "AtlasLLM",
+    description:
+      "A dense decoder-only Transformer language model built from scratch on a single GTX 1070. The full lifecycle — data, tokenizer, architecture, training, inference, and evaluation — written and tested in one repository, with 84 tests covering every subsystem.",
+    year: "2026",
+    status: "Completed",
+    tech: ["PyTorch", "Transformers", "Python", "CUDA"],
+    repo: "https://github.com/igmoiiz/AtlasLLM",
+  },
+  {
+    slug: "friday",
+    title: "F.R.I.D.A.Y",
+    description:
+      "A self-aware, local-first AI companion that runs on your PC in Python and Next.js. She talks, chats, searches, codes, designs, plays music, and manages automations — with 52 offline-safe tools, a live end-to-end voice turn, and a resource guard that pauses gracefully instead of running out of memory.",
+    year: "2026",
+    status: "Completed",
+    tech: ["FastAPI", "Whisper", "Ollama", "Next.js", "sherpa-onnx"],
+    repo: "https://github.com/igmoiiz/F.R.I.D.A.Y",
+  },
+  {
     slug: "jarvis",
     title: "J.A.R.V.I.S",
     description:

@@ -25,7 +25,7 @@ export default function Contact() {
     `Email: ${formData.email || "N/A"}`,
     `Phone: ${formData.phone || "N/A"}`,
     "",
-    formData.message || "Hello Moiz, I'd like to talk about a project or opportunity.",
+    formData.message || "Hello Abdul Moaiz, I'd like to talk about a project or opportunity.",
   ].join("\n")
 
   const subject = `Portfolio contact${formData.name ? ` from ${formData.name}` : ""}`

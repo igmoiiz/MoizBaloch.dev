@@ -76,9 +76,9 @@ export default function Hero() {
               transition={{ duration: 0.7, delay: 0.1 }}
               className="font-serif text-5xl leading-[1.02] tracking-tight sm:text-7xl md:text-8xl"
             >
-              Moiz
+              Abdul
               <br />
-              <span className="font-serif italic text-champagne">Baloch</span>
+              <span className="font-serif italic text-champagne">Moaiz</span>
             </motion.h1>
 
             <motion.p
