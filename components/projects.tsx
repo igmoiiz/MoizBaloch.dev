@@ -78,7 +78,7 @@ const PROJECTS: Project[] = [
     slug: "atlasllm",
     title: "AtlasLLM",
     description:
-      "A dense decoder-only Transformer language model built from scratch on a single GTX 1070. The full lifecycle — data, tokenizer, architecture, training, inference, and evaluation — written and tested in one repository, with 84 tests covering every subsystem.",
+      "A dense decoder-only Transformer built fully from scratch on a single GTX 1070. Covers the entire lifecycle of a language model, from data and tokenizer through architecture, training, and inference, all written and tested in this repository across 84 unit tests.",
     year: "2026",
     status: "Completed",
     tech: ["PyTorch", "Transformers", "Python", "CUDA"],
@@ -88,7 +88,7 @@ const PROJECTS: Project[] = [
     slug: "friday",
     title: "F.R.I.D.A.Y",
     description:
-      "A self-aware, local-first AI companion that runs on your PC in Python and Next.js. She talks, chats, searches, codes, designs, plays music, and manages automations — with 52 offline-safe tools, a live end-to-end voice turn, and a resource guard that pauses gracefully instead of running out of memory.",
+      "A local first, self aware AI companion that runs on your PC. She talks, chats, searches, codes, and manages automations through 52 offline safe tools, with a voice pipeline built on Whisper and Ollama, and a resource guard that pauses gracefully before the machine runs out of memory.",
     year: "2026",
     status: "Completed",
     tech: ["FastAPI", "Whisper", "Ollama", "Next.js", "sherpa-onnx"],
