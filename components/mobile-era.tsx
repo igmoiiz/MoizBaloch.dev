@@ -82,7 +82,7 @@ export default function MobileEra() {
           <h2 className="max-w-4xl font-serif text-4xl leading-[1.08] tracking-tight md:text-7xl">
             Before the models,{" "}
             <span className="font-serif italic text-champagne">there were apps.</span>
-            <br className="hidden md:block" />
+            <br className="hidden md:block" />{" "}
             I built a lot of them.
           </h2>
         </Reveal>

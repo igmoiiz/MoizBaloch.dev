@@ -1,182 +1,202 @@
-import { ArrowUpRight, Github } from "lucide-react"
+"use client"
+
+import { useMemo, useState } from "react"
+import { AnimatePresence, motion } from "framer-motion"
+import { ArrowUpRight, Github, Lock } from "lucide-react"
 import Reveal from "@/components/reveal"
 import SectionHeading from "@/components/section-heading"
-import TiltCard from "@/components/tilt-card"
+import ProjectVideo from "@/components/project-video"
+import { CATEGORIES, FEATURED, PROJECTS, type ProjectCategory, type ProjectLink } from "@/lib/projects"
 
-interface Project {
-  slug: string
-  title: string
-  description: string
-  year: string
-  status: "Completed" | "In Progress"
-  tech: string[]
-  repo?: string
-}
+type Filter = "All" | ProjectCategory
 
-const PROJECTS: Project[] = [
-  {
-    slug: "clinical-digital-twin",
-    title: "Clinical Digital Twin",
-    description:
-      "AI-powered personalized patient simulator trained on 534k+ MIMIC-IV hospital admissions. Five calibrated risk models predict mortality, readmission, ICU admission, length of stay, and clinical deterioration from the first 24 hours, with a grounded RAG assistant that refuses rather than fabricates.",
-    year: "2024/26",
-    status: "Completed",
-    tech: ["LightGBM", "XGBoost", "FastAPI", "React", "SHAP", "RAG"],
-    repo: "https://github.com/igmoiiz/Clinical-Digital-Twin",
-  },
-  {
-    slug: "vision-guard",
-    title: "VisionGuard",
-    description:
-      "Commercial-grade computer vision platform analyzing live webcam, USB, RTSP, and IP streams in real time, with YOLO11 detection, ByteTrack tracking, and an event engine with nine rules served through a FastAPI + WebSocket API.",
-    year: "2026",
-    status: "Completed",
-    tech: ["YOLO11", "ByteTrack", "OpenCV", "FastAPI", "WebSockets"],
-    repo: "https://github.com/igmoiiz/VisionGuard",
-  },
-  {
-    slug: "researchmate",
-    title: "ResearchMate",
-    description:
-      "A 3B instruction model fine tuned with LoRA on PubMedQA/arXiv so it can answer research questions from scientific literature. Evaluated on latency, quality, and hallucination behavior.",
-    year: "2026",
-    status: "Completed",
-    tech: ["Qwen2.5-3B", "LoRA", "TRL", "4-bit", "PubMedQA"],
-    repo: "https://github.com/igmoiiz/ResearchMate-AI",
-  },
-  {
-    slug: "math-tutor",
-    title: "Math Tutor",
-    description:
-      "Qwen2.5-1.5B-Instruct fine tuned on GSM8K with QLoRA to solve math problems step by step. Trained on a Kaggle T4 with 4-bit quantization and published to Hugging Face.",
-    year: "2026",
-    status: "Completed",
-    tech: ["QLoRA", "GSM8K", "PEFT", "Transformers"],
-    repo: "https://github.com/igmoiiz/Qwen-Tutor",
-  },
-  {
-    slug: "rbc-anomaly",
-    title: "RBC Anomaly Detection",
-    description:
-      "End to end medical diagnostic pipeline detecting red blood cell anomalies with XGBoost (~92%+ validated accuracy) and SHAP explainability, plus LLM generated clinical reports with a rule based fallback for zero downtime.",
-    year: "2024/25",
-    status: "Completed",
-    tech: ["XGBoost", "SHAP", "Ollama", "Qwen2.5-7B"],
-    repo: "https://github.com/igmoiiz/Red-Blood-Cell-Anomaly-Detection-Pipeline",
-  },
-  {
-    slug: "visionforge",
-    title: "VisionForge",
-    description:
-      "Real time, gesture controlled augmented reality effects. Hand and pose tracking drive visual overlays on live camera input.",
-    year: "2026",
-    status: "Completed",
-    tech: ["OpenCV", "Gesture Control", "AR"],
-    repo: "https://github.com/igmoiiz/VisionForge",
-  },
-  {
-    slug: "atlasllm",
-    title: "AtlasLLM",
-    description:
-      "A dense decoder-only Transformer built fully from scratch on a single GTX 1070. Covers the entire lifecycle of a language model, from data and tokenizer through architecture, training, and inference, all written and tested in this repository across 84 unit tests.",
-    year: "2026",
-    status: "Completed",
-    tech: ["PyTorch", "Transformers", "Python", "CUDA"],
-    repo: "https://github.com/igmoiiz/AtlasLLM",
-  },
-  {
-    slug: "friday",
-    title: "F.R.I.D.A.Y",
-    description:
-      "A local first, self aware AI companion that runs on your PC. She talks, chats, searches, codes, and manages automations through 52 offline safe tools, with a voice pipeline built on Whisper and Ollama, and a resource guard that pauses gracefully before the machine runs out of memory.",
-    year: "2026",
-    status: "Completed",
-    tech: ["FastAPI", "Whisper", "Ollama", "Next.js", "sherpa-onnx"],
-    repo: "https://github.com/igmoiiz/F.R.I.D.A.Y",
-  },
-  {
-    slug: "jarvis",
-    title: "J.A.R.V.I.S",
-    description:
-      "Local first, privacy focused voice assistant: Whisper speech-to-text, Qwen2.5 reasoning, 40+ tool actions, and persistent memory for hands-free automation of repetitive tasks.",
-    year: "2026",
-    status: "In Progress",
-    tech: ["Whisper", "Ollama", "Qwen2.5", "Python"],
-    repo: "https://github.com/igmoiiz/Jarvis",
-  },
-  {
-    slug: "echo-projectx",
-    title: "Echo-ProjectX",
-    description:
-      "Offline capable, file system based automation assistant. The engineering foundation for a J.A.R.V.I.S style agent that runs without the cloud.",
-    year: "2026",
-    status: "In Progress",
-    tech: ["Python", "File Systems", "Automation"],
-    repo: "https://github.com/igmoiiz/Echo-ProjectX",
-  },
-  {
-    slug: "blackholelab",
-    title: "BlackHoleLab",
-    description:
-      "A C++ computational physics simulator exploring black hole dynamics, particle trajectories, photon paths, gravitational lensing, and relativistic effects.",
-    year: "2026",
-    status: "In Progress",
-    tech: ["C++", "Physics", "Simulation"],
-    repo: "https://github.com/igmoiiz/BlackHoleLab",
-  },
-]
-
-function StatusPill({ status }: { status: Project["status"] }) {
+function CodeLink({ project, title }: { project: ProjectLink; title: string }) {
+  if (project.repo) {
+    return (
+      <a
+        href={project.repo}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="group/link inline-flex items-center gap-2 font-mono text-xs text-muted-foreground transition-colors hover:text-champagne"
+        aria-label={`View the ${title} code on GitHub`}
+        data-cursor
+      >
+        <Github className="h-3.5 w-3.5" />
+        <span>code</span>
+        <ArrowUpRight className="h-3.5 w-3.5 text-champagne transition-transform group-hover/link:-translate-y-0.5 group-hover/link:translate-x-0.5" />
+      </a>
+    )
+  }
   return (
-    <span
-      className={
-        status === "Completed"
-          ? "rounded-full border border-champagne/30 px-2.5 py-0.5 font-mono text-[10px] uppercase tracking-[0.15em] text-champagne"
-          : "rounded-full border border-white/15 px-2.5 py-0.5 font-mono text-[10px] uppercase tracking-[0.15em] text-muted-foreground"
-      }
-    >
-      {status}
+    <span className="inline-flex items-center gap-2 font-mono text-xs text-white/35">
+      <Lock className="h-3.5 w-3.5" />
+      {project.visibility ?? "Private repo"}
     </span>
   )
 }
 
-export default function Projects() {
+function Featured() {
   return (
-    <section id="projects" className="mx-auto max-w-7xl px-6 py-24 md:px-10 md:py-36 lg:px-16">
-      <SectionHeading
-        index="04"
-        eyebrow="Selected Work"
-        title={
-          <>
-            Projects I&apos;ve{" "}
-            <span className="font-serif italic text-champagne">built & shipped.</span>
-          </>
-        }
-        description="Model fine tuning, computer vision, and AI systems, each with the engineering detail behind it. No screenshots, just the work."
-      />
+    <div className="space-y-24 md:space-y-32">
+      {FEATURED.map((p, i) => {
+        const flip = i % 2 === 1
+        return (
+          <article
+            key={p.slug}
+            className="grid items-center gap-10 lg:grid-cols-12 lg:gap-14"
+            aria-labelledby={`featured-${p.slug}`}
+          >
+            <Reveal
+              className={`lg:col-span-7 ${flip ? "lg:order-2" : ""} ${p.aspect === "1/1" ? "mx-auto w-full max-w-[560px]" : ""}`}
+            >
+              <div className="overflow-hidden rounded-xl border border-white/[0.08] bg-[#0d0d0d] shadow-[0_40px_120px_-40px_rgba(214,201,168,0.18)]">
+                <div className="flex items-center gap-2 border-b border-white/[0.06] px-4 py-2.5">
+                  <span className="terminal-dot bg-white/10" />
+                  <span className="terminal-dot bg-white/10" />
+                  <span className="terminal-dot bg-white/10" />
+                  <span className="ml-3 truncate font-mono text-[11px] tracking-wider text-muted-foreground">
+                    ~/featured/<span className="text-champagne">{p.slug}</span>
+                  </span>
+                </div>
+                <ProjectVideo title={p.title} src={p.video} poster={p.poster} aspect={p.aspect} />
+              </div>
+            </Reveal>
 
-      <div className="grid gap-6 md:grid-cols-2">
-        {PROJECTS.map((project, i) => (
-          <Reveal key={project.slug} delay={0.05 * (i % 4)}>
-            <TiltCard className="group relative h-full overflow-hidden rounded-xl border border-white/[0.08] bg-[#0d0d0d] transition-colors duration-300 hover:border-champagne/25">
-              <div className="flex items-center justify-between border-b border-white/[0.06] px-5 py-2.5">
-                <span className="truncate font-mono text-[11px] tracking-wider text-muted-foreground">
-                  ~/projects/
-                  <span className="text-champagne">{project.slug}</span>
-                </span>
-                <StatusPill status={project.status} />
+            <Reveal delay={0.1} className={`lg:col-span-5 ${flip ? "lg:order-1" : ""}`}>
+              <div className="flex items-center gap-4 font-mono text-xs text-muted-foreground">
+                <span className="text-champagne">{String(i + 1).padStart(2, "0")}</span>
+                <span className="h-px w-8 bg-champagne/40" />
+                <span className="uppercase tracking-[0.25em]">{p.kicker}</span>
               </div>
 
-              <div className="flex h-full flex-col p-6">
-                <div className="flex items-baseline justify-between gap-4">
-                  <h3 className="font-serif text-2xl tracking-tight text-foreground">{project.title}</h3>
-                  <span className="shrink-0 font-mono text-xs text-white/25">{project.year}</span>
+              <h3
+                id={`featured-${p.slug}`}
+                className="mt-5 font-serif text-4xl leading-[1.05] tracking-tight text-foreground md:text-5xl"
+              >
+                {p.title}
+              </h3>
+
+              <p className="mt-5 text-base leading-relaxed text-muted-foreground md:text-lg">{p.summary}</p>
+
+              <ul className="mt-6 space-y-2.5">
+                {p.highlights.map((h) => (
+                  <li key={h} className="flex gap-3 text-sm leading-relaxed text-foreground/85">
+                    <span className="mt-2 h-1 w-1 shrink-0 rounded-full bg-champagne" aria-hidden />
+                    {h}
+                  </li>
+                ))}
+              </ul>
+
+              <div className="mt-6 flex flex-wrap gap-2">
+                {p.tech.map((t) => (
+                  <span
+                    key={t}
+                    className="rounded-md border border-white/[0.08] px-2 py-0.5 font-mono text-[11px] text-muted-foreground"
+                  >
+                    {t}
+                  </span>
+                ))}
+              </div>
+
+              <div className="mt-7 flex flex-wrap items-center gap-x-6 gap-y-2 border-t border-white/[0.06] pt-5">
+                <span className="font-mono text-xs text-white/30">{p.year}</span>
+                {p.credit ? <span className="font-mono text-xs text-white/40">{p.credit}</span> : null}
+                <span className="ml-auto">
+                  <CodeLink project={p} title={p.title} />
+                </span>
+              </div>
+            </Reveal>
+          </article>
+        )
+      })}
+    </div>
+  )
+}
+
+function Index() {
+  const [filter, setFilter] = useState<Filter>("All")
+
+  const counts = useMemo(() => {
+    const c: Record<string, number> = { All: PROJECTS.length }
+    for (const p of PROJECTS) c[p.category] = (c[p.category] ?? 0) + 1
+    return c
+  }, [])
+
+  const visible = filter === "All" ? PROJECTS : PROJECTS.filter((p) => p.category === filter)
+  const filters: Filter[] = ["All", ...CATEGORIES]
+
+  return (
+    <div>
+      <Reveal>
+        <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
+          <div>
+            <div className="font-mono text-xs uppercase tracking-[0.35em] text-muted-foreground">The index</div>
+            <h3 className="mt-3 font-serif text-3xl tracking-tight md:text-4xl">
+              Everything else, <span className="italic text-champagne">by discipline.</span>
+            </h3>
+          </div>
+          <div className="flex flex-wrap gap-2" role="group" aria-label="Filter projects by discipline">
+            {filters.map((f) => {
+              const active = f === filter
+              return (
+                <button
+                  key={f}
+                  type="button"
+                  onClick={() => setFilter(f)}
+                  aria-pressed={active}
+                  className={`rounded-full border px-3.5 py-1.5 font-mono text-xs transition-colors ${
+                    active
+                      ? "border-champagne bg-champagne text-[#060606]"
+                      : "border-white/15 text-muted-foreground hover:border-champagne/50 hover:text-champagne"
+                  }`}
+                  data-cursor
+                >
+                  {f}
+                  <span className={`ml-1.5 ${active ? "text-[#060606]/60" : "text-white/30"}`}>{counts[f] ?? 0}</span>
+                </button>
+              )
+            })}
+          </div>
+        </div>
+      </Reveal>
+
+      <ul className="mt-10 border-t border-white/[0.08]" aria-live="polite">
+        <AnimatePresence initial={false} mode="popLayout">
+          {visible.map((p, i) => (
+            <motion.li
+              key={p.slug}
+              layout
+              initial={{ opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.3, delay: Math.min(i, 8) * 0.025 }}
+              className="group relative border-b border-white/[0.08]"
+            >
+              <div className="absolute inset-0 origin-left scale-x-0 bg-white/[0.025] transition-transform duration-500 ease-out group-hover:scale-x-100" aria-hidden />
+              <div className="relative grid gap-3 py-6 md:grid-cols-[3rem_minmax(0,1.1fr)_minmax(0,1fr)_9rem] md:gap-6 md:py-7">
+                <span className="hidden pt-1 font-mono text-xs text-white/25 md:block">
+                  {String(i + 1).padStart(2, "0")}
+                </span>
+
+                <div>
+                  <div className="flex flex-wrap items-center gap-3">
+                    <h4 className="font-serif text-2xl tracking-tight text-foreground transition-colors group-hover:text-champagne-bright">
+                      {p.title}
+                    </h4>
+                    {p.status === "In Progress" ? (
+                      <span className="rounded-full border border-white/15 px-2 py-0.5 font-mono text-[10px] uppercase tracking-[0.15em] text-muted-foreground">
+                        In progress
+                      </span>
+                    ) : null}
+                  </div>
+                  <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{p.description}</p>
                 </div>
 
-                <p className="mt-3 flex-1 text-sm leading-relaxed text-muted-foreground">{project.description}</p>
-
-                <div className="mt-5 flex flex-wrap gap-2">
-                  {project.tech.map((t) => (
+                <div className="flex flex-wrap content-start gap-2 md:pt-1.5">
+                  <span className="rounded-md border border-champagne/25 px-2 py-0.5 font-mono text-[11px] text-champagne/90">
+                    {p.category}
+                  </span>
+                  {p.tech.map((t) => (
                     <span
                       key={t}
                       className="rounded-md border border-white/[0.08] px-2 py-0.5 font-mono text-[11px] text-muted-foreground"
@@ -186,29 +206,39 @@ export default function Projects() {
                   ))}
                 </div>
 
-                <div className="mt-6 flex items-center justify-between border-t border-white/[0.06] pt-5">
-                  <span className="font-mono text-[11px] uppercase tracking-[0.2em] text-white/25">GitHub</span>
-                  <a
-                    href={project.repo}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="group/link inline-flex items-center gap-2 font-mono text-sm text-foreground transition-colors hover:text-champagne"
-                    data-cursor
-                  >
-                    <Github className="h-4 w-4" />
-                    <span className="text-muted-foreground group-hover/link:text-champagne">view code</span>
-                    <ArrowUpRight className="h-4 w-4 text-champagne" />
-                  </a>
+                <div className="flex items-center justify-between gap-4 md:flex-col md:items-end md:justify-start md:pt-1.5">
+                  <span className="font-mono text-xs text-white/30">{p.year}</span>
+                  <CodeLink project={p} title={p.title} />
                 </div>
               </div>
+            </motion.li>
+          ))}
+        </AnimatePresence>
+      </ul>
+    </div>
+  )
+}
 
-              <div
-                className="absolute inset-x-0 bottom-0 h-px origin-left scale-x-0 bg-champagne transition-transform duration-500 group-hover:scale-x-100"
-                aria-hidden
-              />
-            </TiltCard>
-          </Reveal>
-        ))}
+export default function Projects() {
+  const total = FEATURED.length + PROJECTS.length
+  return (
+    <section id="projects" className="mx-auto max-w-7xl scroll-mt-20 px-6 py-24 md:px-10 md:py-32 lg:px-16">
+      <SectionHeading
+        index="04"
+        eyebrow="Selected Work"
+        title={
+          <>
+            Projects I&apos;ve{" "}
+            <span className="font-serif italic text-champagne">built & shipped.</span>
+          </>
+        }
+        description={`${total} projects across healthcare AI, enterprise software, language models and computer vision. Three of them come with a demo you can watch, and the rest are indexed below.`}
+      />
+
+      <Featured />
+
+      <div className="mt-28 md:mt-36">
+        <Index />
       </div>
 
       <Reveal delay={0.1} className="mt-12 text-center">
@@ -219,7 +249,7 @@ export default function Projects() {
           className="inline-flex items-center gap-2 rounded-full border border-white/15 px-6 py-2.5 font-mono text-sm text-muted-foreground transition-colors hover:border-champagne/50 hover:text-champagne"
           data-cursor
         >
-          <Github className="h-4 w-4" /> browse all 66+ repositories
+          <Github className="h-4 w-4" /> browse all 70+ public repositories
         </a>
       </Reveal>
     </section>

@@ -42,7 +42,7 @@ export default function Home() {
   }
 
   return (
-    <main ref={mainRef} className="relative min-h-screen bg-background text-foreground">
+    <main id="main" ref={mainRef} className="relative min-h-screen bg-background text-foreground">
       <ScrollProgress />
       <CustomCursor />
       <SmoothScroll />

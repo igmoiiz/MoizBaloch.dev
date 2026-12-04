@@ -14,7 +14,7 @@ const PAPER = {
 
 export default function Publications() {
   return (
-    <section id="publications" className="mx-auto max-w-7xl px-6 py-24 md:px-10 md:py-36 lg:px-16">
+    <section id="publications" className="mx-auto max-w-7xl px-6 py-24 md:px-10 md:py-28 lg:px-16">
       <SectionHeading
         index="09"
         eyebrow="Publications"

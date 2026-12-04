@@ -11,7 +11,7 @@ const PHASES = [
 ]
 
 const STATS = [
-  { value: "66+", label: "public repositories" },
+  { value: "70+", label: "public repositories" },
   { value: "2", label: "production roles" },
   { value: "1", label: "published paper" },
   { value: "3", label: "LLMs fine tuned" },
@@ -19,7 +19,7 @@ const STATS = [
 
 export default function About() {
   return (
-    <section id="about" className="mx-auto max-w-7xl px-6 py-24 md:px-10 md:py-36 lg:px-16">
+    <section id="about" className="mx-auto max-w-7xl px-6 py-24 md:px-10 md:py-28 lg:px-16">
       <div className="grid gap-16 lg:grid-cols-2 lg:gap-24">
         <div>
           <Reveal>

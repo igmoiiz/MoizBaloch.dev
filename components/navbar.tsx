@@ -20,6 +20,19 @@ const NAV_ITEMS = [
 export default function Navbar() {
   const [isScrolled, setIsScrolled] = useState(false)
   const [isMenuOpen, setIsMenuOpen] = useState(false)
+  const [active, setActive] = useState<string | null>(null)
+
+  useEffect(() => {
+    const sections = NAV_ITEMS.map((i) => document.getElementById(i.id)).filter(Boolean) as HTMLElement[]
+    const io = new IntersectionObserver(
+      (entries) => {
+        for (const e of entries) if (e.isIntersecting) setActive(e.target.id)
+      },
+      { rootMargin: "-45% 0px -50% 0px" },
+    )
+    sections.forEach((s) => io.observe(s))
+    return () => io.disconnect()
+  }, [])
 
   useEffect(() => {
     const handleScroll = () => setIsScrolled(window.scrollY > 24)
@@ -45,6 +58,7 @@ export default function Navbar() {
         <button
           onClick={() => go("hero")}
           className="group flex items-center gap-2"
+          aria-label="Abdul Moaiz, back to top"
           data-cursor
         >
           <span className="font-serif text-xl tracking-tight">
@@ -57,10 +71,20 @@ export default function Navbar() {
             <button
               key={item.id}
               onClick={() => go(item.id)}
-              className="rounded-md px-3 py-1.5 font-mono text-[13px] text-muted-foreground transition-colors hover:bg-white/[0.04] hover:text-champagne"
+              aria-current={active === item.id ? "true" : undefined}
+              className={`relative rounded-md px-3 py-1.5 font-mono text-[13px] transition-colors hover:bg-white/[0.04] hover:text-champagne ${
+                active === item.id ? "text-champagne" : "text-muted-foreground"
+              }`}
               data-cursor
             >
               {item.name}
+              {active === item.id ? (
+                <motion.span
+                  layoutId="nav-active"
+                  className="absolute inset-x-3 -bottom-0.5 h-px bg-champagne"
+                  transition={{ type: "spring", stiffness: 400, damping: 34 }}
+                />
+              ) : null}
             </button>
           ))}
         </div>
@@ -71,7 +95,8 @@ export default function Navbar() {
           <button
             className="flex h-10 w-10 items-center justify-center rounded-md border border-white/[0.1] text-muted-foreground transition-colors hover:text-champagne lg:hidden"
             onClick={() => setIsMenuOpen(!isMenuOpen)}
-            aria-label="Toggle menu"
+            aria-label={isMenuOpen ? "Close menu" : "Open menu"}
+            aria-expanded={isMenuOpen}
           >
             {isMenuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
           </button>

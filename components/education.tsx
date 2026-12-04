@@ -12,7 +12,7 @@ const COURSEWORK = [
 
 export default function Education() {
   return (
-    <section id="education" className="mx-auto max-w-7xl px-6 py-24 md:px-10 md:py-36 lg:px-16">
+    <section id="education" className="mx-auto max-w-7xl px-6 py-24 md:px-10 md:py-28 lg:px-16">
       <SectionHeading
         index="07"
         eyebrow="Education"

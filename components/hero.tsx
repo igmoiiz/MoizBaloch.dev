@@ -50,7 +50,7 @@ function TypedLine() {
 
 export default function Hero() {
   return (
-    <div className="relative flex min-h-screen items-center overflow-hidden">
+    <section id="hero" aria-label="Introduction" className="relative flex min-h-screen items-center overflow-hidden">
       <Hero3D />
 
       <div className="pointer-events-none absolute inset-0 z-0 bg-[radial-gradient(ellipse_60%_50%_at_50%_35%,rgba(214,201,168,0.05),transparent_70%)]" />
@@ -162,6 +162,6 @@ export default function Hero() {
           <ArrowDown className="h-4 w-4 animate-bounce" />
         </a>
       </motion.div>
-    </div>
+    </section>
   )
 }

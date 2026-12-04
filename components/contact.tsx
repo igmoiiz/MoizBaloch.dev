@@ -35,7 +35,7 @@ export default function Contact() {
   const inputClass = "border-white/[0.1] bg-white/[0.02] text-foreground placeholder:text-muted-foreground/60 focus-visible:ring-champagne"
 
   return (
-    <section id="contact" className="mx-auto max-w-7xl px-6 py-24 md:px-10 md:py-36 lg:px-16">
+    <section id="contact" className="mx-auto max-w-7xl px-6 py-24 md:px-10 md:py-28 lg:px-16">
       <Reveal>
         <div className="mb-16 flex items-center gap-4 md:mb-20">
           <span className="font-mono text-sm text-champagne">10</span>
