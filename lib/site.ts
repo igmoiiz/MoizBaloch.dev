@@ -1,12 +1,12 @@
 /**
  * Canonical origin of the live site. Override with NEXT_PUBLIC_SITE_URL when a
  * custom domain is attached. It is pinned rather than read from the host, because
- * the repo deploys to more than one Vercel project and they must share one canonical.
+ * the repo also deploys to Vercel mirrors, and every copy must point at the Netlify site.
  */
 function resolveSiteUrl(): string {
   const explicit = process.env.NEXT_PUBLIC_SITE_URL
   if (explicit) return explicit.replace(/\/+$/, "")
-  return "https://moiz-baloch-e-portfolio.vercel.app"
+  return "https://moiz-baloch.netlify.app"
 }
 
 export const SITE = {
