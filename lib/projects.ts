@@ -56,6 +56,24 @@ export const FEATURED: FeaturedProject[] = [
     visibility: "Private repo",
   },
   {
+    slug: "spoofsentinel",
+    title: "SpoofSentinel",
+    kicker: "Audio deepfake detection · research",
+    summary:
+      "A detector for synthetic speech, built to answer an honest question: does it hold up on voices it has never heard? Trained on 25,380 clips and tested on 103,016 it never saw, including unseen synthesis attacks and real In-the-Wild recordings.",
+    highlights: [
+      "25 training runs across CNN, LCNN, ResNet-18, RawNet and self-supervised front-ends",
+      "Reports the generalization gap openly: 0.00% EER on seen attacks, 14.80% on unseen, 45.19% in the wild",
+      "Served through a FastAPI demo that scores overlapping 4-second windows, packaged with Docker and covered by 76 tests",
+    ],
+    tech: ["PyTorch", "ResNet-18", "ASVspoof 2019", "FastAPI", "Docker"],
+    year: "2026",
+    video: "/projects/spoofsentinel.mp4",
+    poster: "/projects/spoofsentinel.jpg",
+    aspect: "16/9",
+    repo: "https://github.com/igmoiiz/SpoofSentinel",
+  },
+  {
     slug: "nexus",
     title: "NEXUS",
     kicker: "Enterprise AI · multi-tenant SaaS",
@@ -186,17 +204,6 @@ export const PROJECTS: Project[] = [
   },
 
   // Computer Vision
-  {
-    slug: "spoofsentinel",
-    title: "SpoofSentinel",
-    description:
-      "Audio deepfake detection built to generalize to unseen synthesis attacks, trained on ASVspoof 2019 LA and tested on In-the-Wild recordings.",
-    year: "2026",
-    status: "In Progress",
-    category: "Research",
-    tech: ["PyTorch", "Audio", "ASVspoof"],
-    repo: "https://github.com/igmoiiz/SpoofSentinel",
-  },
   {
     slug: "vision-guard",
     title: "VisionGuard",
