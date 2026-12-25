@@ -2,7 +2,7 @@
 
 import { useMemo, useState } from "react"
 import { AnimatePresence, motion } from "framer-motion"
-import { ArrowUpRight, Github, Lock } from "lucide-react"
+import { ArrowUpRight, Box, Github, Globe, Lock } from "lucide-react"
 import Reveal from "@/components/reveal"
 import SectionHeading from "@/components/section-heading"
 import ProjectVideo from "@/components/project-video"
@@ -101,7 +101,31 @@ function Featured() {
               <div className="mt-7 flex flex-wrap items-center gap-x-6 gap-y-2 border-t border-white/[0.06] pt-5">
                 <span className="font-mono text-xs text-white/30">{p.year}</span>
                 {p.credit ? <span className="font-mono text-xs text-white/40">{p.credit}</span> : null}
-                <span className="ml-auto">
+                <span className="ml-auto flex flex-wrap items-center gap-x-5 gap-y-2">
+                  {p.demo ? (
+                    <a
+                      href={p.demo}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-2 font-mono text-xs text-champagne transition-colors hover:text-champagne-bright"
+                      aria-label={`Open the ${p.title} live demo`}
+                      data-cursor
+                    >
+                      <Globe className="h-3.5 w-3.5" /> live demo
+                    </a>
+                  ) : null}
+                  {p.model ? (
+                    <a
+                      href={p.model}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-2 font-mono text-xs text-muted-foreground transition-colors hover:text-champagne"
+                      aria-label={`View the ${p.title} model on Hugging Face`}
+                      data-cursor
+                    >
+                      <Box className="h-3.5 w-3.5" /> model
+                    </a>
+                  ) : null}
                   <CodeLink project={p} title={p.title} />
                 </span>
               </div>
@@ -232,7 +256,7 @@ export default function Projects() {
             <span className="font-serif italic text-champagne">built & shipped.</span>
           </>
         }
-        description={`${total} projects across healthcare AI, enterprise software, language models and computer vision. Four of them come with a demo you can watch, and the rest are indexed below.`}
+        description={`${total} projects across healthcare AI, enterprise software, language models and computer vision. Six of them come with a demo you can watch, and the rest are indexed below.`}
       />
 
       <Featured />

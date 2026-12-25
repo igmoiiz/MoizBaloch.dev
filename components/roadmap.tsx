@@ -17,11 +17,11 @@ const ITEMS: RoadmapItem[] = [
     note: "after atlasllm",
   },
   {
-    title: "NeuroScope",
+    title: "Neural Observatory",
     description:
-      "A neural network and ML reverse engineering visualization platform. A serious desktop project for exploring models from the inside.",
-    status: "Planned",
-    note: "desktop tooling",
+      "A platform for exploring neural networks from the inside: it finds the models in a repository, traces them, and maps their architecture. The first end to end version works in the browser.",
+    status: "In Progress",
+    note: "mvp complete",
   },
   {
     title: "PhysicsLab AI",

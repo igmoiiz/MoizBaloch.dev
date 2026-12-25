@@ -7,6 +7,10 @@ export const CATEGORIES: ProjectCategory[] = ["LLMs & Agents", "Computer Vision"
 export interface ProjectLink {
   /** Public GitHub repository. Leave out for private or client work. */
   repo?: string
+  /** Hosted, publicly reachable demo. */
+  demo?: string
+  /** Published model weights. */
+  model?: string
   /** Shown instead of a code link when there is no public repo. */
   visibility?: "Private repo" | "Client work"
 }
@@ -72,6 +76,8 @@ export const FEATURED: FeaturedProject[] = [
     poster: "/projects/spoofsentinel.jpg",
     aspect: "16/9",
     repo: "https://github.com/igmoiiz/SpoofSentinel",
+    demo: "https://spoofsentinel.onrender.com",
+    model: "https://huggingface.co/igmoiiz/SpoofSentinel",
   },
   {
     slug: "nexus",
@@ -83,6 +89,7 @@ export const FEATURED: FeaturedProject[] = [
       "Permissions enforced inside retrieval, so answers only cite what the user may read",
       "The assistant drafts typed tasks that wait for each organization's own sign-off",
       "Multi-tenant from day one, with every AI action audited and runnable on local models",
+      "Single sign-on with OpenID Connect, and two-step sign-in with recovery codes",
     ],
     tech: ["Python", "TypeScript", "Next.js", "Flutter", "RAG", "Multi-tenant"],
     year: "2026",
@@ -90,6 +97,43 @@ export const FEATURED: FeaturedProject[] = [
     poster: "/projects/nexus.jpg",
     aspect: "1/1",
     visibility: "Private repo",
+  },
+  {
+    slug: "neural-observatory",
+    title: "Neural Observatory",
+    kicker: "Developer tools · model interpretability",
+    summary:
+      "A local-first platform that shows you the shape of an AI model instead of its code. Point it at a repository and it finds the models, traces them, and draws an architecture graph you can follow down to the source line. The first end-to-end version works, and I'm still building.",
+    highlights: [
+      "Scans repositories by reading source only, without running project code",
+      "Traces PyTorch models in separate, approved runs, for code you trust",
+      "Labels every part of the graph with its evidence: static, structural, traced, runtime or inferred",
+    ],
+    tech: ["Python", "PyTorch", "TypeScript", "Next.js"],
+    year: "2026",
+    video: "/projects/neural-observatory.mp4",
+    poster: "/projects/neural-observatory.jpg",
+    aspect: "16/9",
+    credit: "In progress",
+    repo: "https://github.com/igmoiiz/Neural-Observatory",
+  },
+  {
+    slug: "shoppulse",
+    title: "ShopPulse",
+    kicker: "Distributed systems · Apache Spark",
+    summary:
+      "Fault-tolerant analysis for a ~9 GB e-commerce click dataset: what sells, where shoppers give up, and which visitors are bots. Benchmarked on the 5.7 GB October file, 42 million events, across three ordinary machines.",
+    highlights: [
+      "Matched the sequential Python baseline byte for byte in all 20 cluster runs",
+      "Kept the same answer in all five runs where a machine was killed mid-job",
+      "Reports its limits: over home Wi-Fi, three machines were no faster than one",
+    ],
+    tech: ["Apache Spark", "PySpark", "Python", "Streamlit"],
+    year: "2026",
+    video: "/projects/shoppulse.mp4",
+    poster: "/projects/shoppulse.jpg",
+    aspect: "16/9",
+    repo: "https://github.com/igmoiiz/ShopPulse",
   },
   {
     slug: "al-safeena",
@@ -249,17 +293,6 @@ export const PROJECTS: Project[] = [
   },
 
   // ML & Data
-  {
-    slug: "shoppulse",
-    title: "ShopPulse",
-    description:
-      "Fault-tolerant analysis of ~9 GB of e-commerce click events with Apache Spark on a three-laptop cluster, checked byte for byte against a sequential Python baseline.",
-    year: "2026",
-    status: "Completed",
-    category: "ML & Data",
-    tech: ["Apache Spark", "PySpark", "Distributed"],
-    repo: "https://github.com/igmoiiz/ShopPulse",
-  },
   {
     slug: "smartphone-addiction",
     title: "Smartphone Addiction (Kaggle)",
