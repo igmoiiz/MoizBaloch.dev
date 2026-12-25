@@ -26,7 +26,7 @@ const EXPERIENCE: ExperienceEntry[] = [
     company: "Al-Safeena",
     location: "Saudi Arabia · Remote",
     role: "Senior Mobile Application Developer",
-    duration: "Oct 2025 to Jul 2026",
+    duration: "Oct 2025 to Present",
     bullets: [
       "Built a home services freelance marketplace giving Saudi vendors a centralized platform for consistent business, built with Flutter and Node.js backends, contributing to a ~40% increase in company revenue.",
       "Continuing as final year project: managing incremental feature development and deployment of the live platform.",

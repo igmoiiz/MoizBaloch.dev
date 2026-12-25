@@ -256,7 +256,7 @@ export default function Projects() {
             <span className="font-serif italic text-champagne">built & shipped.</span>
           </>
         }
-        description={`${total} projects across healthcare AI, enterprise software, language models and computer vision. Six of them come with a demo you can watch, and the rest are indexed below.`}
+        description={`${total} projects across healthcare AI, enterprise software, language models and computer vision. Nine of them come with a demo you can watch, and the rest are indexed below.`}
       />
 
       <Featured />

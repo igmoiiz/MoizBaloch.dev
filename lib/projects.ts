@@ -136,6 +136,60 @@ export const FEATURED: FeaturedProject[] = [
     repo: "https://github.com/igmoiiz/ShopPulse",
   },
   {
+    slug: "atlasllm",
+    title: "AtlasLLM",
+    kicker: "Language models · from scratch",
+    summary:
+      "A decoder-only Transformer built from the ground up on a single GTX 1070: data, tokenizer, architecture, training, evaluation and inference. Its 48M-parameter model trained for 95,000 steps and survived five power cuts along the way.",
+    highlights: [
+      "Cut perplexity on unseen text from 225 to 125 by scaling from 13M to 48M parameters",
+      "Resumes training from its last checkpoint after an interruption",
+      "Honest about its limits: it writes fluently, but its facts are still often wrong",
+    ],
+    tech: ["PyTorch", "CUDA", "Transformers", "Python"],
+    year: "2026",
+    video: "/projects/atlasllm.mp4",
+    poster: "/projects/atlasllm.jpg",
+    aspect: "16/9",
+    repo: "https://github.com/igmoiiz/AtlasLLM",
+  },
+  {
+    slug: "vision-guard",
+    title: "VisionGuard",
+    kicker: "Computer vision · live video",
+    summary:
+      "A platform that watches live video and tells you what matters. It detects and follows people, vehicles and objects from webcams, USB, RTSP and IP cameras, then checks every movement against your rules.",
+    highlights: [
+      "Nine event rules, from line crossing and intrusion to loitering and crowding",
+      "YOLO11 detection and ByteTrack tracking, designed for ordinary CPUs",
+      "A desktop dashboard, plus a FastAPI and WebSocket API",
+    ],
+    tech: ["YOLO11", "ByteTrack", "OpenCV", "FastAPI", "PySide6"],
+    year: "2026",
+    video: "/projects/vision-guard.mp4",
+    poster: "/projects/vision-guard.jpg",
+    aspect: "16/9",
+    repo: "https://github.com/igmoiiz/VisionGuard",
+  },
+  {
+    slug: "friday",
+    title: "F.R.I.D.A.Y",
+    kicker: "Local AI assistant · voice",
+    summary:
+      "An AI companion that lives on your own PC. Say her name and she talks, searches, codes and looks after your machine, and when memory runs low she pauses, keeps her place, and tells you why.",
+    highlights: [
+      "Starts speaking in 193 ms on a GTX 1070, with a voice pipeline that runs locally",
+      "52 tools, with your approval required before system changes",
+      "A resource guard that pauses a task instead of running out of memory",
+    ],
+    tech: ["FastAPI", "Whisper", "Ollama", "Next.js", "sherpa-onnx"],
+    year: "2026",
+    video: "/projects/friday.mp4",
+    poster: "/projects/friday.jpg",
+    aspect: "16/9",
+    visibility: "Private repo",
+  },
+  {
     slug: "al-safeena",
     title: "Al Safeena",
     kicker: "Home services marketplace · Saudi Arabia",
@@ -158,28 +212,6 @@ export const FEATURED: FeaturedProject[] = [
 
 export const PROJECTS: Project[] = [
   // LLMs & Agents
-  {
-    slug: "atlasllm",
-    title: "AtlasLLM",
-    description:
-      "A dense decoder-only Transformer built from scratch on a single GTX 1070, covering data, tokenizer, architecture, training and inference, with 84 unit tests.",
-    year: "2026",
-    status: "Completed",
-    category: "LLMs & Agents",
-    tech: ["PyTorch", "CUDA", "Transformers"],
-    repo: "https://github.com/igmoiiz/AtlasLLM",
-  },
-  {
-    slug: "friday",
-    title: "F.R.I.D.A.Y",
-    description:
-      "A local-first AI companion that talks, searches, codes and runs automations through 52 offline-safe tools, and pauses gracefully before the machine runs out of memory.",
-    year: "2026",
-    status: "Completed",
-    category: "LLMs & Agents",
-    tech: ["FastAPI", "Whisper", "Ollama", "Next.js"],
-    visibility: "Private repo",
-  },
   {
     slug: "researchmate",
     title: "ResearchMate",
@@ -248,17 +280,6 @@ export const PROJECTS: Project[] = [
   },
 
   // Computer Vision
-  {
-    slug: "vision-guard",
-    title: "VisionGuard",
-    description:
-      "A computer vision platform for live webcam, USB, RTSP and IP streams, with YOLO11 detection, ByteTrack tracking and a nine-rule event engine behind a FastAPI + WebSocket API.",
-    year: "2026",
-    status: "Completed",
-    category: "Computer Vision",
-    tech: ["YOLO11", "ByteTrack", "FastAPI", "WebSockets"],
-    repo: "https://github.com/igmoiiz/VisionGuard",
-  },
   {
     slug: "visionsense",
     title: "VisionSense",
